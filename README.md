@@ -33,6 +33,7 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 | Rise or descend | E and Q | Up and Down buttons |
 | Travel | Double-click a place, click the map, or use **Travel to** | Tap the map, or use **Travel to** |
 | Change year | Press 1 or 2 | 1910 and 1927 buttons |
+| Pause or start people and traffic | **Motion** button | **Motion** button |
 
 ## How accurate is it?
 

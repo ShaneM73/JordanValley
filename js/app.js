@@ -90,9 +90,11 @@ let lodT = 0; const draw = () => {
   cam.position.set(st.x, st.y, st.z); cam.rotation.set(st.pit, st.yaw, 0); cam.updateMatrixWorld(); W.sky.position.copy(cam.position); shade();
   if (st.cmp) { const w = view.clientWidth, h = view.clientHeight, c = Math.round(w * st.cut); ren.setScissorTest(true); show(0); ren.shadowMap.needsUpdate = true; ren.setScissor(0, 0, c, h); ren.render(scene, cam); show(1); ren.shadowMap.needsUpdate = true; ren.setScissor(c, 0, w - c, h); ren.render(scene, cam); ren.setScissorTest(false); } else ren.render(scene, cam);
 };
-let t0 = performance.now(), run = true;
-const frame = n => { if (!run) return; requestAnimationFrame(frame); if (document.hidden) { t0 = n; return; } const raw = (n - t0) / 1000, dt = Math.min(.08, raw); t0 = n; move(dt); if (!still) W.tick(n / 1000, st.cmp ? 2 : st.yr, st.x, st.z, st.yaw); draw(); tags(); mini(); if (raw < 1) { slow = raw > .034 ? slow + 1 : Math.max(0, slow - 2); if (slow > 40 && pr > .75) { pr = Math.max(.75, pr * .82); slow = 0; size(); } } };
-window.jv = {drive, st, miniBase, setEra, setFly, setLook, draw, tags, mini, stop: () => run = false, move, go, place, card, ren, W, dirty: () => dirty = true, cam};
+let t0 = performance.now(), run = true, clock = 1;
+let moving = !still; try { const m = localStorage.getItem('jv-motion'); if (m) moving = m === '1'; } catch (e) {}
+const setMotion = m => { moving = m; press('mot', m); }; $('mot').onclick = () => { setMotion(!moving); hide(); try { localStorage.setItem('jv-motion', moving ? '1' : '0'); } catch (e) {} }; setMotion(moving);
+const frame = n => { if (!run) return; requestAnimationFrame(frame); if (document.hidden) { t0 = n; return; } const raw = (n - t0) / 1000, dt = Math.min(.08, raw); t0 = n; move(dt); if (moving) clock += Math.min(raw, .1); W.tick(clock, st.cmp ? 2 : st.yr, st.x, st.z, st.yaw); draw(); tags(); mini(); if (raw < 1) { slow = raw > .034 ? slow + 1 : Math.max(0, slow - 2); if (slow > 40 && pr > .75) { pr = Math.max(.75, pr * .82); slow = 0; size(); } } };
+window.jv = {setMotion, drive, st, miniBase, setEra, setFly, setLook, draw, tags, mini, stop: () => run = false, move, go, place, card, ren, W, dirty: () => dirty = true, cam};
 for (let i = 0; i < 30 && W.lod(st.x, st.z, st.yr, st.look, true); i++); setEra(st.yr); setFly(st.fly); setLook(st.look); place(); await step('Opening the valley'); draw(); mini(); $('load').remove(); view.focus({preventScroll: true});
-say(small ? 'Drag to look. Use the round pad to move, or tap the map to travel.' : 'Drag to look and use W A S D to move. Double-click any place to travel there.'); requestAnimationFrame(frame);
+say(small ? 'Drag to look. Use the round pad to move, or tap the map to travel.' : 'Drag to look and use W A S D to move. Double-click any place to travel there.'); if (!moving) say('People and traffic are paused because this device asks for less motion. Press Motion to start them.'); requestAnimationFrame(frame);
 })();
