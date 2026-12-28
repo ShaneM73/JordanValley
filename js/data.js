@@ -31,7 +31,7 @@ const streets = [
  ['Pine',40,[[262,66],[640,54],[965,50],[1145,70],[1420,74]]],
  ['Main',54,[[262,-80],[258,316],[262,522],[257,656],[250,868],[248,950]]],
  ['Campbell',54,[[645,-80],[641,312],[640,522],[641,640],[640,870],[638,950]]],
- ['Boonville',62,[[954,-80],[962,307],[968,523],[971,650],[974,870],[975,950]]],
+ ['Boonville',62,[[954,-80],[962,300],[965,360],[965,440],[968,523],[971,600],[977,655],[983,700],[983,835],[975,885],[971,950]]],
  ['Robberson',42,[[1143,-80],[1144,294],[1143,515]]],
  ['Robberson (south)',42,[[1152,645],[1155,872],[1157,950]]],
  ['Jefferson',50,[[1424,-80],[1419,286],[1413,507],[1406,637],[1396,880],[1392,950]]],
@@ -309,7 +309,8 @@ const table = [
  ['Houses across the city','Whole city','Typical houses along real streets','More houses','G','G','none','About 7,400 in 1910 and 11,700 in 1927, scaled to the size of the city. Not specific homes.'],
  ['Skyline','Around the square','Woodruff and Frisco buildings nearly done','Woodruff, Landers and Heer\'s','I','D','wood',''],
  ['Street paving','All streets','Packed earth and gravel assumed','Brick at Boonville and Mill, smooth paving elsewhere on Boonville','G','I','msu1','A 1915 photo shows brick paving around the tracks. How far it ran is a guess. Nothing was found for 1910.'],
- ['Trees, wagons, cars, trains','Whole valley','Representative','Representative','G','G','none','Set dressing for October. Not specific records.']
+ ['People, carriages, autos, streetcar','Main streets, depot, schools, square','Walkers, buggies, wagons, a few autos','Walkers, mostly autos, a few wagons','G','G','none','Representative figures in the dress of each year. Not real people, and not a traffic record. Boonville did have a streetcar line.'],
+ ['Trees and trains','Whole valley','Representative','Representative','G','G','none','Set dressing for October.']
 ];
 return {K,OX,OY,fx,fz,DEM,X0,DX,Z0,DZ,creek,crossings,streets,rails,B,signs,table,S};
 })();

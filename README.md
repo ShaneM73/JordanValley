@@ -12,6 +12,7 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 
 - **Walk or fly** anywhere in the valley and the wider city
 - **Switch between 1910 and 1927**, or compare them side by side with a slider
+- **Watch the streets move**: people in the dress of each year, horse-drawn carriages, early autos and streetcars
 - **Visit Brick City**, today's home of Art and Design at Missouri State University, modeled from old and current photos
 - **See Central High School**, the early Missouri State campus, Drury College, the Frisco depots and the Public Square
 - **Drive Route 66** through town in 1927
@@ -20,7 +21,7 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 | | |
 |---|---|
 | ![Mill Street at Boonville, 1927](docs/mill-street-1927.jpg) Mill Street at Boonville, 1927 | ![Jordan Valley, 1910](docs/jordan-valley-1910.jpg) Jordan Valley, 1910 |
-| ![Springfield High School, 1910](docs/central-high-1910.jpg) Springfield High School, now Central High, 1910 | |
+| ![Springfield High School, 1910](docs/central-high-1910.jpg) Springfield High School, now Central High, 1910 | ![Boonville Avenue, 1910](docs/boonville-1910.jpg) Boonville Avenue, 1910 |
 
 ## Controls
 
@@ -37,7 +38,7 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 
 Building outlines in the valley come from the 1933 Sanborn fire insurance map. Terrain comes from USGS lidar. Building fronts around Brick City follow photos from 1906 to the present.
 
-Every building is marked **documented**, **inferred** or **guessed**. Choose **How certain it is** in the app to see this on the landscape, or open **Research** for the full table and source links. 1927 is better documented than 1910. Most houses outside the valley are typical examples, not specific homes.
+Every building is marked **documented**, **inferred** or **guessed**. Choose **How certain it is** in the app to see this on the landscape, or open **Research** for the full table and source links. 1927 is better documented than 1910. Most houses outside the valley are typical examples, not specific homes. People and traffic are representative too, not based on records.
 
 ## Run it yourself
 
@@ -56,6 +57,7 @@ Then open http://localhost:8000.
 | `js/data.js` | Buildings, streets, rails, sources and the research table |
 | `js/city.js` | Citywide streets, railroads and creeks |
 | `js/brick.js` | Detailed Brick City buildings |
+| `js/life.js` | People, carriages, autos and streetcars |
 | `js/world.js` | Terrain, textures and the rest of the 3D scene |
 | `js/app.js` | Movement, map, labels and controls |
 | `data/` | Lidar elevation grids |
