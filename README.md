@@ -1,0 +1,71 @@
+# Jordan Valley: Old Springfield in 3D
+
+A walkable 3D landscape of Jordan Valley and old Springfield, Missouri, in **October 1910** and **October 1927**.
+
+### ▶ [Open the app](https://shanem73.github.io/JordanValley/)
+
+[![Brick City on Mill Street in 1927](docs/brick-city-1927.jpg)](https://shanem73.github.io/JordanValley/)
+
+It runs in a modern browser on a computer, tablet or phone. Nothing to install.
+
+## What you can do
+
+- **Walk or fly** anywhere in the valley and the wider city
+- **Switch between 1910 and 1927**, or compare them side by side with a slider
+- **Visit Brick City**, today's home of Art and Design at Missouri State University, modeled from old and current photos
+- **See Central High School**, the early Missouri State campus, Drury College, the Frisco depots and the Public Square
+- **Drive Route 66** through town in 1927
+- **Click a building** for its date, its source and how certain the evidence is
+
+| | |
+|---|---|
+| ![Mill Street at Boonville, 1927](docs/mill-street-1927.jpg) Mill Street at Boonville, 1927 | ![Jordan Valley, 1910](docs/jordan-valley-1910.jpg) Jordan Valley, 1910 |
+| ![Springfield High School, 1910](docs/central-high-1910.jpg) Springfield High School, now Central High, 1910 | |
+
+## Controls
+
+| Action | Computer | Touch screen |
+|---|---|---|
+| Look | Drag | Drag |
+| Move | W A S D or arrow keys | Round pad |
+| Go faster | Hold Shift | |
+| Rise or descend | E and Q | Up and Down buttons |
+| Travel | Double-click a place, click the map, or use **Travel to** | Tap the map, or use **Travel to** |
+| Change year | Press 1 or 2 | 1910 and 1927 buttons |
+
+## How accurate is it?
+
+Building outlines in the valley come from the 1933 Sanborn fire insurance map. Terrain comes from USGS lidar. Building fronts around Brick City follow photos from 1906 to the present.
+
+Every building is marked **documented**, **inferred** or **guessed**. Choose **How certain it is** in the app to see this on the landscape, or open **Research** for the full table and source links. 1927 is better documented than 1910. Most houses outside the valley are typical examples, not specific homes.
+
+## Run it yourself
+
+The app is a static site with no build step. It needs a local web server:
+
+```bash
+git clone https://github.com/ShaneM73/JordanValley.git
+cd JordanValley
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+| Path | Contents |
+|---|---|
+| `js/data.js` | Buildings, streets, rails, sources and the research table |
+| `js/city.js` | Citywide streets, railroads and creeks |
+| `js/brick.js` | Detailed Brick City buildings |
+| `js/world.js` | Terrain, textures and the rest of the 3D scene |
+| `js/app.js` | Movement, map, labels and controls |
+| `data/` | Lidar elevation grids |
+| `vendor/` | three.js and fonts |
+
+## Credits
+
+- Terrain: USGS 3D Elevation Program (public domain)
+- Streets, railroads and creeks: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Open Database License
+- Historical maps and photos consulted: Missouri State University, Springfield-Greene County Library District, and National Register of Historic Places files at Missouri State Parks. The app links to them and does not include copies.
+- [three.js](https://threejs.org) (MIT), Besley and Public Sans fonts (SIL Open Font License)
+
+Code is released under the [MIT License](LICENSE). Data in `js/city.js` derived from OpenStreetMap stays under the Open Database License.

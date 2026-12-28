@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Jordan Valley: Old Springfield in 3D, 1910 and 1927</title>
+<meta name="description" content="Walk or fly through a 3D reconstruction of Jordan Valley and old Springfield, Missouri, in October 1910 and October 1927.">
+<meta name="author" content="Xin (Shane) Miao">
+<link rel="canonical" href="https://shanem73.github.io/JordanValley/">
+<meta property="og:type" content="website"><meta property="og:title" content="Jordan Valley: Old Springfield in 3D">
+<meta property="og:description" content="Walk or fly through old Springfield, Missouri, in 1910 and 1927.">
+<meta property="og:url" content="https://shanem73.github.io/JordanValley/"><meta property="og:image" content="https://shanem73.github.io/JordanValley/docs/brick-city-1927.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#12343d">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Besley";font-weight:600;font-display:swap;src:url(vendor/fonts/besley-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Besley";font-weight:700;font-display:swap;src:url(vendor/fonts/besley-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-weight:400;font-display:swap;src:url(vendor/fonts/public-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-weight:600;font-display:swap;src:url(vendor/fonts/public-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-weight:700;font-display:swap;src:url(vendor/fonts/public-sans-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--deep:#12343d;--paper:#fff;--ink:#14282e;--soft:#4c6066;--line:#cfd8da;--red:#c2321f;--wash:#eaf0f1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#b9b29c;color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif}
+button,select{font:600 15px/1.2 "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:var(--wash)}button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button[aria-pressed=true]{background:var(--deep);color:#fff}
+#view{position:absolute;inset:0;touch-action:none;cursor:grab;outline:0}#view:active{cursor:grabbing}#view canvas{display:block}
+.panel{position:absolute;background:var(--paper);border-radius:8px;box-shadow:0 2px 14px rgba(10,25,30,.28)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<style>
+#load{position:absolute;inset:0;z-index:9;display:grid;place-content:center;gap:14px;background:var(--deep);color:#fff;text-align:center;padding:24px}
+#load h1{font:700 clamp(32px,7vw,52px)/1.05 Besley,Georgia,serif;margin:0}#load p{margin:0;color:#c9dade}
+#bar{height:6px;border-radius:3px;background:#2b525d;overflow:hidden;width:min(360px,80vw);margin:6px auto 0}#bar i{display:block;height:100%;width:2%;background:#fff}
+</style>
+<div id="load"><h1>Old Springfield</h1><p>Springfield, Missouri, in 1910 and 1927</p><div id="bar"><i></i></div><p id="stage" role="status">Loading the 3D engine</p></div>
+<div id="view" tabindex="0" role="application" aria-label="3D landscape. Use W A S D or arrow keys to move and drag to look."></div>
+<style>
+#top{top:12px;left:12px;right:12px;background:none;box-shadow:none;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;pointer-events:none}#top>*{pointer-events:auto}
+.grp{display:flex;gap:2px;padding:3px;background:var(--paper);border-radius:8px;box-shadow:0 2px 14px rgba(10,25,30,.28)}
+#dates button{font:700 21px/1 Besley,Georgia,serif;min-width:76px}
+#right{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#look{padding-right:8px;border-radius:8px}
+#map{left:12px;bottom:12px;padding:6px;width:min(300px,44vw)}#map canvas{display:block;width:100%;border-radius:4px;cursor:crosshair}.mrow{display:flex;gap:6px;margin-top:6px}.mrow>*{flex:1 1 0;background:var(--wash);padding:0 10px}
+#card{right:12px;bottom:12px;width:min(350px,calc(100vw - 24px));padding:14px 16px 16px;max-height:52vh;overflow:auto}#card h2{font:700 20px/1.2 Besley,Georgia,serif;margin:0 40px 8px 0}#card p{margin:0 0 8px}#card .x{position:absolute;top:6px;right:6px;padding:0;width:44px}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 10px}#card dt{color:var(--soft)}#card dd{margin:0;font-weight:600}#card a,#doc a{color:#0d5568}
+#key{left:12px;top:72px;padding:10px 14px;font-size:14px}#key div{display:flex;align-items:center;gap:8px}#key i{width:14px;height:14px;border-radius:3px;flex:none}
+#split{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;display:none}#split::before{content:"";position:absolute;left:20px;width:4px;top:0;bottom:0;background:#fff}#split b{position:absolute;top:50%;left:22px;transform:translate(-50%,-50%);background:var(--deep);color:#fff;border-radius:22px;padding:10px 12px;white-space:nowrap;font-size:14px}
+.tag.big{background:#a8240f;font-size:15px;padding:5px 11px}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:rgba(18,52,61,.9);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:4px;white-space:nowrap;pointer-events:none;display:none}
+#pad{right:12px;bottom:12px;background:none;box-shadow:none;display:none;gap:8px;align-items:flex-end}#stick{width:116px;height:116px;border-radius:50%;background:rgba(255,255,255,.55);touch-action:none;position:relative}#stick i{position:absolute;width:48px;height:48px;left:34px;top:34px;border-radius:50%;background:var(--deep)}#ud{display:grid;gap:8px}
+#ride{right:12px;top:76px;background:var(--red);color:#fff}#ride:hover{background:#a02717}
+#hint{left:50%;bottom:22px;transform:translateX(-50%);padding:9px 16px;font-size:15px;text-align:center;max-width:min(560px,calc(100vw - 24px))}
+[hidden]{display:none!important}
+@media(pointer:coarse){#pad{display:flex}#card{bottom:140px}#hint{bottom:150px}}
+@media(max-width:760px){#top{gap:6px}#right{margin-left:0;justify-content:flex-start;gap:6px}button,select{padding:0 11px;font-size:14px}#dates button{min-width:64px;font-size:18px}#key{top:172px}#map{width:46vw}.mrow{flex-direction:column}#hint{bottom:auto;top:178px}}
+</style>
+<div id="tags" aria-hidden="true"></div>
+<div id="split" role="slider" tabindex="0" aria-label="Compare 1910 and 1927" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><b>1910 | 1927</b></div>
+<div id="top" class="panel">
+ <div class="grp" id="dates" role="group" aria-label="Date"><button id="y0" aria-pressed="true">1910</button><button id="y1" aria-pressed="false">1927</button></div>
+ <div class="grp" role="group" aria-label="Movement"><button id="walk" aria-pressed="false">Walk</button><button id="fly" aria-pressed="true">Fly</button></div>
+ <div id="right">
+  <label class="grp"><select id="look" aria-label="Appearance"><option value="nat">Realistic</option><option value="gray">Gray layout</option><option value="chg">What changed by 1927</option><option value="conf">How certain it is</option></select></label>
+  <div class="grp"><button id="cmp" aria-pressed="false">Compare</button><button id="lab" aria-pressed="true">Labels</button><button id="src">Research</button><button id="help" aria-label="Controls">Help</button></div>
+ </div>
+</div>
+<div id="key" class="panel" hidden></div>
+<div id="map" class="panel"><canvas id="mini" width="600" height="368" tabindex="0" aria-label="Map of the valley. Click to travel."></canvas><div class="mrow"><button id="wide">Show city</button><select id="trav" aria-label="Travel to a place"><option value="">Travel to</option><option value="bc">Brick City</option><option value="bc15">Brick City: 1915 photo spot</option><option value="bc32">Brick City: 1932 photo spot</option><option value="depot">Depot</option><option value="creek">Jordan Creek</option><option value="hollow">Happy Hollow</option><option value="r66">Drive Route 66 (1927)</option><option value="hs">Central High School</option><option value="ac">Missouri State: Academic Hall</option><option value="quad">Missouri State: quadrangle (1927)</option><option value="sq">Public Square</option><option value="col">Colonial Hotel (1927)</option><option value="cth">Courthouse</option><option value="dru">Drury College</option><option value="cst">Commercial Street</option></select></div></div>
+<div id="card" class="panel" hidden></div>
+<div id="pad" class="panel"><div id="ud"><button id="up" aria-label="Rise">Up</button><button id="dn" aria-label="Descend">Down</button></div><div id="stick" aria-hidden="true"><i></i></div></div>
+<div id="hint" class="panel" hidden></div>
+<button id="ride" class="panel" hidden>Get out of the car</button>
+<style>
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:10px;width:min(1180px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);overflow:auto}dialog::backdrop{background:rgba(10,30,36,.6)}
+.in{padding:clamp(18px,3vw,34px)}.in h2{font:700 clamp(26px,4vw,36px)/1.1 Besley,Georgia,serif;margin:0 60px 10px 0}.in h3{font:700 20px/1.2 Besley,Georgia,serif;margin:26px 0 8px}.in p,.in li{max-width:70ch}.in ul{padding-left:20px}.shut{position:sticky;top:10px;float:right;margin:10px 10px 0 0;background:var(--wash);z-index:2}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;background:var(--deep);color:#fff;padding:9px 10px}td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}
+.c{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;color:#fff;margin-top:4px}.cD{background:#15497f}.cI{background:#f0bf3c;color:#2a2002}.cG{background:#b5311c}
+@media(max-width:760px){thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 0;display:grid;grid-template-columns:86px 1fr;gap:10px}td::before{content:attr(data-l);color:var(--soft);font-weight:400}}
+</style>
+<dialog id="doc" aria-label="Research table"><button class="shut">Close</button><div class="in">
+<h2>What the model is based on</h2>
+<p>The shape of the district comes from a 1933 fire insurance map with building outlines, heights and some construction years. It was matched to modern street coordinates. Photos from 1890 to the 1940s guided the depots and streets.</p>
+<p>The ground is the USGS 3DEP lidar survey, at about 2 m in the valley and 5 m across the city. Lidar shows today's ground, so modern cuts, pads and ramps were smoothed down. Outside the valley, streets follow modern lines and most homes are typical examples, not real ones.</p>
+<p>1927 is close to that map. 1910 is less certain, because the detailed December 1910 map sheets (56 and 57) have not been read yet. Undated buildings are shown in 1910 only as guesses.</p>
+<p><span class="c cD">Documented</span> A source gives the feature and its date. <span class="c cI">Inferred</span> A source shows it, but not for that exact year. <span class="c cG">Guessed</span> Plausible, without direct evidence.</p>
+<table><thead><tr><th>Feature</th><th>Location</th><th>October 1910</th><th>October 1927</th><th>Source and notes</th></tr></thead><tbody id="rows"></tbody></table>
+<h3>Old photos matched around Brick City</h3>
+<p>Window counts, heights and trim were measured off these pictures. They are black and white, so brick and stone colors come from the current photos below. Paint colors are inferred. The National Register pictures were taken decades after 1927, so modern doors and signs were left out.</p>
+<ul><li><a href="https://mostateparks.com/sites/g/files/zuston361/files/media/pdf/2025/01/palace-hotel-greene-county.pdf#page=27" target="_blank" rel="noopener">Central Hotel, 1906</a>: cut corner, pediment, chimneys and painted signs. Used for 1910.</li><li><a href="https://art.missouristate.edu/HistoryBrickCity.htm" target="_blank" rel="noopener">Mill Street at Boonville, looking west, 1915</a>: hotel side wall, mansard, fire escape, Brick 3 with its painted sign, brick paving.</li><li><a href="https://art.missouristate.edu/HistoryBrickCity2.htm" target="_blank" rel="noopener">Rooftop view from the north, 1932</a>: ice plant, stacks, cooling tower, creamery windows, round boiler stack.</li><li><a href="https://art.missouristate.edu/HistoryBrickCity2.htm" target="_blank" rel="noopener">Frank B. Smith Laundry, 1919 photo</a>: front, cornice, side windows and rooftop sign.</li><li><a href="https://art.missouristate.edu/HistoryBrickCity2.htm" target="_blank" rel="noopener">Gottfried Furniture, about 1960</a>: three-story front with pediment.</li><li><a href="https://mostateparks.com/sites/g/files/zuston361/files/media/pdf/2025/01/springfield-warehouse-and-industrial-hd.pdf#page=24" target="_blank" rel="noopener">National Register photos, pages 24 to 36</a>: Bricks 1, 3, 4 and 5, Armour cold storage, Crighton, Rebori, the hardware warehouse and the Boonville shops.</li></ul>
+<h3>Color and texture from current photos</h3>
+<p>Bricks 1, 3, 4 and 5 and the Gottfried building still stand, so brick, stone and concrete colors were sampled from Missouri State's color photos. Stains and leftover paint seen today were toned down, because the walls were much newer in 1927. Other brick buildings on the block use the same local brick color, which is inferred.</p>
+<ul><li><a href="https://blogs.missouristate.edu/art/files/2016/08/Marlin-BrickCity-620x442.jpg" target="_blank" rel="noopener">Brick 3</a>: orange-red brick, buff limestone base and door quoins.</li><li><a href="https://blogs.missouristate.edu/art/files/2014/10/brickcity1.png" target="_blank" rel="noopener">Brick 4</a>: brick, concrete posts and lintels, steel windows.</li><li><a href="https://blogs.missouristate.edu/art/files/2016/08/BrickCity5.jpg" target="_blank" rel="noopener">Brick 5</a>: darker brick with burnt pieces, rock-faced limestone, corbelled cornice, lower rear part.</li><li><a href="https://blogs.missouristate.edu/art/files/2016/08/BrickCity-620x402.jpg" target="_blank" rel="noopener">Bricks 1, 3 and 4 along Mill Street</a>: relative brick colors.</li><li><a href="https://blogs.missouristate.edu/art/files/2021/02/ARTG-Exterior-03.jpg" target="_blank" rel="noopener">Gottfried building</a>: window layout, cornice and pediment. It is green today. The model keeps the light paint of the 1960 photo.</li></ul>
+<h3>Sources that could not be opened</h3>
+<ul><li>Library of Congress, Sanborn map of Springfield, 1910: the sheets have not been read yet.</li><li>University of Missouri Digital Library, 1910 sheets 56 and 57: listed online, but the map images could not be read.</li><li>1918 Sanborn sheets for this area: not checked.</li></ul>
+<p>Sign lettering follows documented business names. The Boiler House, laundry and Gottfried signs, the hotel cigar sign and part of the Brick 3 sign are placed from pictures. Other placements and all letter styles are invented. Map data for street positions: © OpenStreetMap contributors.</p>
+</div></dialog>
+<dialog id="how" aria-label="Controls" style="width:min(620px,calc(100vw - 20px))"><button class="shut">Close</button><div class="in">
+<h2>Getting around</h2>
+<ul><li><b>Look:</b> drag with the mouse or a finger.</li><li><b>Move:</b> W A S D or the arrow keys. On a touch screen, use the round pad.</li><li><b>Go faster:</b> hold Shift.</li><li><b>Rise or descend in Fly:</b> E and Q, or the Up and Down buttons. The mouse wheel moves you forward and back.</li><li><b>Travel:</b> double-click a place in the landscape, click the map, or choose a place under Travel to. Show city widens the map to include both schools.</li><li><b>Identify:</b> click a building.</li><li><b>Switch years:</b> press 1 for 1910 or 2 for 1927. You stay where you are.</li></ul>
+<p>In Walk you are at eye level and cannot pass through buildings. In Fly you can go anywhere.</p>
+</div></dialog>
+<script src="js/data.js"></script>
+<script src="js/city.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/brick.js"></script>
+<script src="js/world.js"></script>
+<script src="js/app.js"></script>
+</body></html>
