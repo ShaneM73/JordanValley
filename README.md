@@ -15,7 +15,7 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 - **Watch the streets move**: people in the dress of each year, horse-drawn carriages, early autos and streetcars
 - **Follow a steam train**: Frisco and Missouri Pacific trains with the engines and cars of each year run on the mapped tracks
 - **Listen**: talk, laughter, horns, hooves, streetcar gongs and whistles near the street, and music of the time from above
-- **Change the look**: realistic, oil painting, black and white film, or a science fiction hologram
+- **Change the look**: realistic, oil painting, black and white film, or a science fiction hologram made of falling green code
 - **Visit Brick City**, today's home of Art and Design at Missouri State University, modeled from old and current photos
 - **See Central High School**, Greenwood Laboratory School in both years, the early Missouri State campus, Drury College, the Frisco depots and the Public Square
 - **Drive Route 66** through town in 1927
