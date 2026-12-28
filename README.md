@@ -17,7 +17,7 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 - **Listen**: talk, laughter, horns, hooves, streetcar gongs and whistles near the street, and music of the time from above
 - **Change the look**: realistic, oil painting, or black and white film
 - **Visit Brick City**, today's home of Art and Design at Missouri State University, modeled from old and current photos
-- **See Central High School**, the early Missouri State campus, Drury College, the Frisco depots and the Public Square
+- **See Central High School**, Greenwood Laboratory School in both years, the early Missouri State campus, Drury College, the Frisco depots and the Public Square
 - **Drive Route 66** through town in 1927
 - **Click a building** for its date, its source and how certain the evidence is
 
@@ -26,6 +26,7 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 | ![Mill Street at Boonville, 1927](docs/mill-street-1927.jpg) Mill Street at Boonville, 1927 | ![Jordan Valley, 1910](docs/jordan-valley-1910.jpg) Jordan Valley, 1910 |
 | ![Springfield High School, 1910](docs/central-high-1910.jpg) Springfield High School, now Central High, 1910 | ![Boonville Avenue, 1910](docs/boonville-1910.jpg) Boonville Avenue, 1910 |
 | ![Passenger train, 1910](docs/train-1910.jpg) Passenger train, 1910 | ![Passenger train at the depot, 1927](docs/train-1927.jpg) Passenger train at the depot, 1927 |
+| ![Greenwood School bungalow, 1910](docs/greenwood-1910.jpg) Greenwood School bungalow, 1910 | ![Greenwood Training School, 1927](docs/greenwood-1927.jpg) Greenwood Training School, now Hill Hall, 1927 |
 | ![Oil painting style](docs/style-oil.jpg) Oil painting style | ![Black and white film style](docs/style-film.jpg) Black and white film style |
 
 ## Controls

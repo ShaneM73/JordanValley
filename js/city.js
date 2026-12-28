@@ -149,6 +149,7 @@ dem: `1261 1223 1240 1268 1264 1283 1297 1311 1300 1298 1270 1291 1307 1322 1332
 (() => { // unpack
   const C = JV.city, pl = s => s.trim().split(' ').map(p => p.split(',').map(v => v * 10));
   C.old = C.old.split('\n').flatMap(l => { const [n, r] = l.split('|'); return r.split(';').map(s => ({n, p: pl(s)})); });
+  C.old.push({n: 'KINGSHIGHWAY', p: [[3440, 4015], [3426, 4400], [3422, 4700], [3412, 5285]]}); // beside the campus, position from today's Kings Avenue
   C.late = C.late.split(';').map(s => ({n: '', p: pl(s), late: 1})); C.rail = C.rail.split('\n').map(pl); C.creek = C.creek.map(pl); C.route66 = pl(C.route66);
   JV.far = {z: C.dem.split('\n').map(r => r.split(' ').map(Number)), x0: (-93.3225 + 93.2923) * 291240, dx: .0035 * 291240, z0: -(37.2444 - 37.21143) * 364120, dz: .0032 * 364120};
 })();

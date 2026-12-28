@@ -75,6 +75,8 @@ const S = {
  sps:['Central High School, school history','https://central.sps.org/about/about-us/history'],
  hsa:['1933 aerial photo, Wikipedia','https://en.wikipedia.org/wiki/Central_High_School_(Springfield,_Missouri)'],
  ac:['Library, Academic Hall','https://sgcld.thelibrary.org/lochist/postcards/academic_hall.cfm'],
+ gwh:['Greenwood Laboratory School, history','https://greenwood.missouristate.edu/page/history'],
+ gwy:['Greenwood yearbook, 1956','https://www.e-yearbook.com/yearbooks/Greenwood_High_School_Under_the_Greenwood_Tree_Yearbook/1956/Page_8.html'],
  hill:['Missouri State, President Hill','https://www.missouristate.edu/President/hill.htm'],
  sci:['Missouri State, Siceluff Hall','https://map.missouristate.edu/location.aspx?id=57'],
  col:['Library, Colonial Hotel','https://thelibrary.org/lochist/postcards/colonial_hotel_1.cfm'],
@@ -225,10 +227,11 @@ b('High school bell tower', ft(980,-2378,1004,-2354), 92, 'hsT', '', 'S', ['D',0
 b('High school center section', ft(1064,-2446,1163,-2368), 50, 'hsC', '', 'S', ['D','D'], '1907', 'hs', 'Added 11 rooms. Two gables and a pair of dormers.');
 b('High school east wing', ft(1171,-2440,1303,-2362), 50, 'hsE', '', 'S', [0,'D'], '1913 to 1914', 'hs', 'About 20 rooms and a gymnasium. Its design mirrors the 1893 section.');
 b('High school boiler room', ft(1096,-2520,1150,-2476), 18, 'hsB', '', 'S', [0,'I'], '1914', 'hs', 'The tall stack behind the school shows in the 1933 aerial. Its size here is approximate.');
-b('Academic Hall (now Carrington Hall)', ft(3930,4560,4055,4792), 41, 'acad', '', 'W', ['D','D'], 'Finished January 1909', 'ac', 'First building of the Fourth District Normal School, now Missouri State University. Limestone facing and a four-column portico facing National.');
-b('Academic Hall auditorium wing', ft(4004,4640,4082,4712), 38, 'aud', '', 'E', [0,'D'], '1912', 'ac', 'Seated 1,150. Its size and position behind the hall are inferred.');
-b('Education Building (now Hill Hall)', ft(4150,4841,4373,4937), 42, 'quad', '', 'N', [0,'D'], '1923 to 1924', 'hill', 'Housed the laboratory school. Outline from modern coordinates.');
-b('Science Building (now Siceluff Hall)', ft(4158,4427,4380,4522), 42, 'quad', '', 'S', [0,'D'], 'Built 1927', 'sci', 'Cornerstone 1925. With the Education Building it framed the quadrangle.');
+b('Academic Hall (now Carrington Hall)', ft(3930,4560,4055,4792), 41, 'acad', '', 'W', ['D','D'], 'Finished January 1909', 'ac', 'First building of the Fourth District Normal School, now Missouri State University. Limestone facing and a four-column portico facing east, across the lawn to National.');
+b('Academic Hall auditorium wing', ft(3922,4627,3990,4725), 40, 'aud', '', 'W', [0,'D'], '1912', 'ac', 'Seated 1,150. On the west side, behind the hall. Outline from the modern map, front from a photo of about 1939.');
+b('Greenwood Training School (now Hill Hall)', ft(4150,4841,4373,4937), 46, 'quad', '', 'N', [0,'D'], '1923 to 1924', 'gwh', 'The laboratory school, all grades from kindergarten to high school under one roof. Built as the Education Building. Named for J. M. Greenwood, a Missouri educator. The school stayed here until its present building on Harrison opened in the mid-1960s. Front from photos of about 1939 and today.');
+b('Greenwood School (1910 bungalow)', ft(3338,4562,3376,4608), 12, 'bung', '', 'E', ['G',0], 'In use from 1910', 'gwy', 'In 1910 the Normal School moved its practice school from Pickwick to a small bungalow on Kingshighway, just outside the campus, and named it Greenwood. That much comes from the school\'s 1956 yearbook. This spot, size and look are guesses. The bungalow was moved onto the campus in 1916.');
+b('Science Building (now Siceluff Hall)', ft(4158,4427,4380,4522), 46, 'quad', '', 'S', [0,'D'], 'Built 1927', 'sci', 'Cornerstone 1925. With the Education Building it framed the quadrangle.');
 // Route 66 and downtown landmarks
 b('Colonial Hotel', ft(575,938,662,1062), 74, 'colonial', '', 'N', ['D','D'], 'Opened 1907', 'col', 'Six stories, at St. Louis and Jefferson. On April 30, 1926, the telegram proposing the number 66 was sent from here.');
 b('Gillioz Theatre', ft(470,772,548,882), 44, 'theater', '', 'S', [0,'D'], 'Opened 1926', 'gil', 'On Route 66, just east of the square. Its look here is approximate.');
@@ -301,7 +304,8 @@ const table = [
  ['Happy Hollow','East of Jefferson','Neighborhood shown, house positions guessed','Same','G','G','hap','One history says industry displaced much of it from the 1880s.'],
  ['Springfield High School','Jefferson and Central','1893 section with bell tower, plus 1907 center section','Tower gone, east wing added','D','D','hs','Now Central High School. The bell tower came down in 1916. A 1933 aerial photo guided the layout.'],
  ['Academic Hall','National, north of Grand','New limestone hall, opened January 1909','With 1912 auditorium wing','D','D','ac','Now Carrington Hall at Missouri State University. The name on its cornice is documented until 1945.'],
- ['Missouri State quadrangle','Behind Academic Hall','Only Academic Hall','Education and Science buildings added','D','D','hill','Now Hill Hall and Siceluff Hall. Outlines from modern coordinates.'],
+ ['Greenwood Laboratory School','Missouri State campus','Small bungalow on Kingshighway','New Education Building, now Hill Hall','G','D','gwh','The 1910 move to a bungalow is documented in the school\'s 1956 yearbook. Its exact spot is a guess. Kingshighway is taken to be today\'s Kings Avenue.'],
+ ['Missouri State quadrangle','Between Academic Hall and National','Only Academic Hall','Education and Science buildings added','D','D','hill','Now Hill Hall and Siceluff Hall. Outlines from modern coordinates.'],
  ['Route 66','Glenstone, St. Louis Street, the square, College Street','Not yet named','One year old','D','D','stl','Named by telegram on April 30, 1926. Sources disagree on how it reached Glenstone before 1930, so the stretch by Division is a guess.'],
  ['Route 66 landmarks','St. Louis Street','Colonial Hotel','Colonial, Gillioz, Shrine Mosque, Kentwood Arms','D','D','col','Only the outlines are close. Fronts are simplified from postcards.'],
  ['Greene County Courthouse','Public Square, later Boonville and Central','Old courthouse on the square','New stone courthouse with dome','D','D','cth','Built 1910 to 1912.'],
