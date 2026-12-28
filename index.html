@@ -40,7 +40,7 @@ button[aria-pressed=true]{background:var(--deep);color:#fff}
 #dates button{font:700 21px/1 Besley,Georgia,serif;min-width:76px}
 #right{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 #look{padding-right:8px;border-radius:8px}
-#map{left:12px;bottom:12px;padding:6px;width:min(300px,44vw)}#map canvas{display:block;width:100%;border-radius:4px;cursor:crosshair}.mrow{display:flex;gap:6px;margin-top:6px}.mrow>*{flex:1 1 0;background:var(--wash);padding:0 10px}
+#map{left:12px;bottom:12px;padding:6px;width:min(300px,44vw)}#map canvas{display:block;width:100%;border-radius:4px;cursor:crosshair}#song{font-size:13px;line-height:1.3;margin:6px 2px 0;color:var(--soft)}.mrow{display:flex;gap:6px;margin-top:6px}.mrow>*{flex:1 1 0;background:var(--wash);padding:0 10px}
 #card{right:12px;bottom:12px;width:min(350px,calc(100vw - 24px));padding:14px 16px 16px;max-height:52vh;overflow:auto}#card h2{font:700 20px/1.2 Besley,Georgia,serif;margin:0 40px 8px 0}#card p{margin:0 0 8px}#card .x{position:absolute;top:6px;right:6px;padding:0;width:44px}
 #card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 10px}#card dt{color:var(--soft)}#card dd{margin:0;font-weight:600}#card a,#doc a{color:#0d5568}
 #key{left:12px;top:72px;padding:10px 14px;font-size:14px}#key div{display:flex;align-items:center;gap:8px}#key i{width:14px;height:14px;border-radius:3px;flex:none}
@@ -52,21 +52,21 @@ button[aria-pressed=true]{background:var(--deep);color:#fff}
 #hint{left:50%;bottom:22px;transform:translateX(-50%);padding:9px 16px;font-size:15px;text-align:center;max-width:min(560px,calc(100vw - 24px))}
 [hidden]{display:none!important}
 @media(pointer:coarse){#pad{display:flex}#card{bottom:140px}#hint{bottom:150px}}
-@media(max-width:760px){#top{gap:6px}#right{margin-left:0;justify-content:flex-start;gap:6px}button,select{padding:0 11px;font-size:14px}#dates button{min-width:64px;font-size:18px}#key{top:172px}#map{width:46vw}.mrow{flex-direction:column}#hint{bottom:auto;top:178px}}
+@media(max-width:760px){#top{gap:6px}#right{margin-left:0;justify-content:flex-start;gap:6px}button,select{padding:0 11px;font-size:14px}#dates button{min-width:64px;font-size:18px}#key{top:236px}#map{width:46vw}.mrow{flex-direction:column}#hint{bottom:auto;top:238px}}
 </style>
 <div id="tags" aria-hidden="true"></div>
 <div id="split" role="slider" tabindex="0" aria-label="Compare 1910 and 1927" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><b>1910 | 1927</b></div>
 <div id="top" class="panel">
  <div class="grp" id="dates" role="group" aria-label="Date"><button id="y0" aria-pressed="true">1910</button><button id="y1" aria-pressed="false">1927</button></div>
  <div class="grp" role="group" aria-label="Movement"><button id="walk" aria-pressed="false">Walk</button><button id="fly" aria-pressed="true">Fly</button></div>
- <div class="grp"><button id="mot" aria-pressed="true">Motion</button></div>
+ <div class="grp"><button id="mot" aria-pressed="true">Motion</button><button id="snd" aria-pressed="false">Sound</button></div>
  <div id="right">
   <label class="grp"><select id="look" aria-label="Appearance"><option value="nat">Realistic</option><option value="oil">Oil painting</option><option value="film">Black and white film</option><option value="chg">What changed by 1927</option><option value="conf">How certain it is</option></select></label>
   <div class="grp"><button id="cmp" aria-pressed="false">Compare</button><button id="lab" aria-pressed="true">Labels</button><button id="src">Research</button><button id="help" aria-label="Controls">Help</button></div>
  </div>
 </div>
 <div id="key" class="panel" hidden></div>
-<div id="map" class="panel"><canvas id="mini" width="600" height="368" tabindex="0" aria-label="Map of the valley. Click to travel."></canvas><div class="mrow"><button id="wide">Show city</button><select id="trav" aria-label="Travel to a place"><option value="">Travel to</option><option value="bc">Brick City</option><option value="life">Boonville: street life</option><option value="bc15">Brick City: 1915 photo spot</option><option value="bc32">Brick City: 1932 photo spot</option><option value="depot">Depot</option><option value="creek">Jordan Creek</option><option value="hollow">Happy Hollow</option><option value="r66">Drive Route 66 (1927)</option><option value="hs">Central High School</option><option value="ac">Missouri State: Academic Hall</option><option value="quad">Missouri State: quadrangle (1927)</option><option value="sq">Public Square</option><option value="col">Colonial Hotel (1927)</option><option value="cth">Courthouse</option><option value="dru">Drury College</option><option value="cst">Commercial Street</option></select></div></div>
+<div id="map" class="panel"><canvas id="mini" width="600" height="368" tabindex="0" aria-label="Map of the valley. Click to travel."></canvas><div class="mrow"><button id="wide">Show city</button><select id="trav" aria-label="Travel to a place"><option value="">Travel to</option><option value="bc">Brick City</option><option value="life">Boonville: street life</option><option value="bc15">Brick City: 1915 photo spot</option><option value="bc32">Brick City: 1932 photo spot</option><option value="depot">Depot</option><option value="creek">Jordan Creek</option><option value="hollow">Happy Hollow</option><option value="train">Follow a steam train</option><option value="r66">Drive Route 66 (1927)</option><option value="hs">Central High School</option><option value="ac">Missouri State: Academic Hall</option><option value="quad">Missouri State: quadrangle (1927)</option><option value="sq">Public Square</option><option value="col">Colonial Hotel (1927)</option><option value="cth">Courthouse</option><option value="dru">Drury College</option><option value="cst">Commercial Street</option></select></div><div id="song" hidden></div></div>
 <div id="card" class="panel" hidden></div>
 <div id="pad" class="panel"><div id="ud"><button id="up" aria-label="Rise">Up</button><button id="dn" aria-label="Descend">Down</button></div><div id="stick" aria-hidden="true"><i></i></div></div>
 <div id="hint" class="panel" hidden></div>
@@ -97,15 +97,17 @@ table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;back
 </div></dialog>
 <dialog id="how" aria-label="Controls" style="width:min(620px,calc(100vw - 20px))"><button class="shut">Close</button><div class="in">
 <h2>Getting around</h2>
-<ul><li><b>Look:</b> drag with the mouse or a finger.</li><li><b>Move:</b> W A S D or the arrow keys. On a touch screen, use the round pad.</li><li><b>Go faster:</b> hold Shift.</li><li><b>Rise or descend in Fly:</b> E and Q, or the Up and Down buttons. The mouse wheel moves you forward and back.</li><li><b>Travel:</b> double-click a place in the landscape, click the map, or choose a place under Travel to. Show city widens the map to include both schools.</li><li><b>Identify:</b> click a building.</li><li><b>Motion:</b> starts or pauses the people, traffic and smoke. It begins paused if your device asks for less motion.</li><li><b>Change the look:</b> the menu at the top offers Oil painting and Black and white film. Labels are hidden in these styles until you press Labels.</li><li><b>Switch years:</b> press 1 for 1910 or 2 for 1927. You stay where you are.</li></ul>
+<ul><li><b>Look:</b> drag with the mouse or a finger.</li><li><b>Move:</b> W A S D or the arrow keys. On a touch screen, use the round pad.</li><li><b>Go faster:</b> hold Shift.</li><li><b>Rise or descend in Fly:</b> E and Q, or the Up and Down buttons. The mouse wheel moves you forward and back.</li><li><b>Travel:</b> double-click a place in the landscape, click the map, or choose a place under Travel to. Show city widens the map to include both schools.</li><li><b>Identify:</b> click a building.</li><li><b>Follow a steam train:</b> under Travel to. Drag to look around, press any movement key to stop.</li><li><b>Sound:</b> street life when you are close to the ground, music of the time when you rise above the rooftops. It starts with your first click. The Sound button turns it off.</li><li><b>Motion:</b> starts or pauses the people, traffic, trains and smoke. It begins paused if your device asks for less motion.</li><li><b>Change the look:</b> the menu at the top offers Oil painting and Black and white film. Labels are hidden in these styles until you press Labels.</li><li><b>Switch years:</b> press 1 for 1910 or 2 for 1927. You stay where you are.</li></ul>
 <p>In Walk you are at eye level and cannot pass through buildings. In Fly you can go anywhere.</p>
 </div></dialog>
-<script src="js/data.js?v=20261227e"></script>
-<script src="js/city.js?v=20261227e"></script>
+<script src="js/data.js?v=20261227f"></script>
+<script src="js/city.js?v=20261227f"></script>
 <script src="vendor/three.min.js"></script>
-<script src="js/brick.js?v=20261227e"></script>
-<script src="js/life.js?v=20261227e"></script>
-<script src="js/style.js?v=20261227e"></script>
-<script src="js/world.js?v=20261227e"></script>
-<script src="js/app.js?v=20261227e"></script>
+<script src="js/brick.js?v=20261227f"></script>
+<script src="js/life.js?v=20261227f"></script>
+<script src="js/rail.js?v=20261227f"></script>
+<script src="js/style.js?v=20261227f"></script>
+<script src="js/sound.js?v=20261227f"></script>
+<script src="js/world.js?v=20261227f"></script>
+<script src="js/app.js?v=20261227f"></script>
 </body></html>

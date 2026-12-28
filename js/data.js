@@ -58,6 +58,8 @@ const S = {
  s84:['1884 Sanborn map (Missouri State)','https://art.missouristate.edu/HistoryBrickCity.htm'],
  msu:['Missouri State, Brick City history','https://art.missouristate.edu/HistoryBrickCity2.htm'],
  msu1:['Missouri State, Brick City history, part 1','https://art.missouristate.edu/HistoryBrickCity.htm'],
+ dahr:['Discography of American Historical Recordings','https://adp.library.ucsb.edu/index.php/matrix/refer/2000029466'],
+ frs:['Frisco steam roster (American-Rails.com)','https://www.american-rails.com/friscosteam.html'],
  nr:['National Register, Warehouse and Industrial District','https://mostateparks.com/sites/mostateparks/files/Springfield%20Warehouse%20and%20Industrial%20HD.pdf'],
  fem:['Frisco Employes\' Magazine, March 1927','https://sgcld.thelibrary.org/lochist/frisco/depots/fem_1927_03_springfield_depot.pdf'],
  lib:['Springfield-Greene County Library, station page','https://thelibrary.org/lochist/postcards/frisco_passenger_station.cfm'],
@@ -310,7 +312,10 @@ const table = [
  ['Skyline','Around the square','Woodruff and Frisco buildings nearly done','Woodruff, Landers and Heer\'s','I','D','wood',''],
  ['Street paving','All streets','Packed earth and gravel assumed','Brick at Boonville and Mill, smooth paving elsewhere on Boonville','G','I','msu1','A 1915 photo shows brick paving around the tracks. How far it ran is a guess. Nothing was found for 1910.'],
  ['People, carriages, autos, streetcar','Main streets, depot, schools, square','Walkers, buggies, wagons, a few autos','Walkers, mostly autos, a few wagons','G','G','none','Representative figures in the dress of each year. Not real people, and not a traffic record. Boonville did have a streetcar line.'],
- ['Trees and trains','Whole valley','Representative','Representative','G','G','none','Set dressing for October.']
+ ['Steam trains','Frisco and Missouri Pacific lines','Ten-wheeler and 2-8-0 engines, wooden cars','4-8-2 and 2-8-2 engines, steel passenger cars','I','I','frs','Engine types follow the Frisco steam roster. Its 4-8-2 engines came in 1923 to 1926 and its steel coaches from 1912. Train makeup, timing and most car details are representative.'],
+ ['Music','Heard from above','Three Scott Joplin rags, 1899 to 1910','Three dance band records, 1922 to 1924','I','I','dahr','The 1910 rags are newly rendered as a player piano. The 1927 records are real, a few years older than the scene, because newer ones are still protected. What was played in Springfield is not known.'],
+ ['Street sounds','Whole valley','Recreated','Recreated','G','G','none','Voices, horns, hooves, engines and whistles are modern recreations. What people say is invented.'],
+ ['Trees and parked cars','Whole valley','Representative','Representative','G','G','none','Set dressing for October.']
 ];
 return {K,OX,OY,fx,fz,DEM,X0,DX,Z0,DZ,creek,crossings,streets,rails,B,signs,table,S};
 })();

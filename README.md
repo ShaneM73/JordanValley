@@ -13,6 +13,8 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 - **Walk or fly** anywhere in the valley and the wider city
 - **Switch between 1910 and 1927**, or compare them side by side with a slider
 - **Watch the streets move**: people in the dress of each year, horse-drawn carriages, early autos and streetcars
+- **Follow a steam train**: Frisco and Missouri Pacific trains with the engines and cars of each year run on the mapped tracks
+- **Listen**: talk, laughter, horns, hooves, streetcar gongs and whistles near the street, and music of the time from above
 - **Change the look**: realistic, oil painting, or black and white film
 - **Visit Brick City**, today's home of Art and Design at Missouri State University, modeled from old and current photos
 - **See Central High School**, the early Missouri State campus, Drury College, the Frisco depots and the Public Square
@@ -23,6 +25,7 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 |---|---|
 | ![Mill Street at Boonville, 1927](docs/mill-street-1927.jpg) Mill Street at Boonville, 1927 | ![Jordan Valley, 1910](docs/jordan-valley-1910.jpg) Jordan Valley, 1910 |
 | ![Springfield High School, 1910](docs/central-high-1910.jpg) Springfield High School, now Central High, 1910 | ![Boonville Avenue, 1910](docs/boonville-1910.jpg) Boonville Avenue, 1910 |
+| ![Passenger train, 1910](docs/train-1910.jpg) Passenger train, 1910 | ![Passenger train at the depot, 1927](docs/train-1927.jpg) Passenger train at the depot, 1927 |
 | ![Oil painting style](docs/style-oil.jpg) Oil painting style | ![Black and white film style](docs/style-film.jpg) Black and white film style |
 
 ## Controls
@@ -35,13 +38,14 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 | Rise or descend | E and Q | Up and Down buttons |
 | Travel | Double-click a place, click the map, or use **Travel to** | Tap the map, or use **Travel to** |
 | Change year | Press 1 or 2 | 1910 and 1927 buttons |
-| Pause or start people and traffic | **Motion** button | **Motion** button |
+| Pause or start people, traffic and trains | **Motion** button | **Motion** button |
+| Turn sound on or off | **Sound** button | **Sound** button |
 
 ## How accurate is it?
 
 Building outlines in the valley come from the 1933 Sanborn fire insurance map. Terrain comes from USGS lidar. Building fronts around Brick City follow photos from 1906 to the present.
 
-Every building is marked **documented**, **inferred** or **guessed**. Choose **How certain it is** in the app to see this on the landscape, or open **Research** for the full table and source links. 1927 is better documented than 1910. Most houses outside the valley are typical examples, not specific homes. People and traffic are representative too, not based on records.
+Every building is marked **documented**, **inferred** or **guessed**. Choose **How certain it is** in the app to see this on the landscape, or open **Research** for the full table and source links. 1927 is better documented than 1910. Most houses outside the valley are typical examples, not specific homes. People, traffic and trains are representative too. Engine types follow the Frisco steam roster, but train makeup and timing are typical, not taken from timetables. Street sounds are modern recreations and spoken lines are invented. The 1927 music comes from real records of 1922 to 1924.
 
 ## Run it yourself
 
@@ -61,10 +65,13 @@ Then open http://localhost:8000.
 | `js/city.js` | Citywide streets, railroads and creeks |
 | `js/brick.js` | Detailed Brick City buildings |
 | `js/life.js` | People, carriages, autos and streetcars |
+| `js/rail.js` | Steam trains |
+| `js/sound.js` | Street sounds and music |
 | `js/style.js` | Oil painting and black and white film styles |
 | `js/world.js` | Terrain, textures and the rest of the 3D scene |
 | `js/app.js` | Movement, map, labels and controls |
 | `data/` | Lidar elevation grids |
+| `audio/` | Sounds, music and [their credits](audio/CREDITS.md) |
 | `vendor/` | three.js and fonts |
 
 ## Credits
@@ -72,6 +79,7 @@ Then open http://localhost:8000.
 - Terrain: USGS 3D Elevation Program (public domain)
 - Streets, railroads and creeks: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Open Database License
 - Historical maps and photos consulted: Missouri State University, Springfield-Greene County Library District, and National Register of Historic Places files at Missouri State Parks. The app links to them and does not include copies.
+- Music and sounds: see [audio/CREDITS.md](audio/CREDITS.md)
 - [three.js](https://threejs.org) (MIT), Besley and Public Sans fonts (SIL Open Font License)
 
-Code is released under the [MIT License](LICENSE). Data in `js/city.js` derived from OpenStreetMap stays under the Open Database License.
+Code is released under the [MIT License](LICENSE). The three `m10` music files are CC BY-NC-SA 4.0. Data in `js/city.js` derived from OpenStreetMap stays under the Open Database License.
