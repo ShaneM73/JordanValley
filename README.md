@@ -15,7 +15,7 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 - **Watch the streets move**: people in the dress of each year, horse-drawn carriages, early autos and streetcars
 - **Follow a steam train**: Frisco and Missouri Pacific trains with the engines and cars of each year run on the mapped tracks
 - **Listen**: talk, laughter, horns, hooves, streetcar gongs and whistles near the street, and music of the time from above
-- **Change the look**: realistic, oil painting, or black and white film
+- **Change the look**: realistic, oil painting, black and white film, or a science fiction hologram
 - **Visit Brick City**, today's home of Art and Design at Missouri State University, modeled from old and current photos
 - **See Central High School**, Greenwood Laboratory School in both years, the early Missouri State campus, Drury College, the Frisco depots and the Public Square
 - **Drive Route 66** through town in 1927
@@ -27,6 +27,7 @@ It runs in a modern browser on a computer, tablet or phone. Nothing to install.
 | ![Springfield High School, 1910](docs/central-high-1910.jpg) Springfield High School, now Central High, 1910 | ![Boonville Avenue, 1910](docs/boonville-1910.jpg) Boonville Avenue, 1910 |
 | ![Passenger train, 1910](docs/train-1910.jpg) Passenger train, 1910 | ![Passenger train at the depot, 1927](docs/train-1927.jpg) Passenger train at the depot, 1927 |
 | ![Greenwood School bungalow, 1910](docs/greenwood-1910.jpg) Greenwood School bungalow, 1910 | ![Greenwood Training School, 1927](docs/greenwood-1927.jpg) Greenwood Training School, now Hill Hall, 1927 |
+| ![Hologram style, 1910 and 1927 compared](docs/style-hologram.jpg) Hologram style, 1910 and 1927 compared | ![Hologram of a passenger train, 1927](docs/hologram-train.jpg) Hologram of a passenger train, 1927 |
 | ![Oil painting style](docs/style-oil.jpg) Oil painting style | ![Black and white film style](docs/style-film.jpg) Black and white film style |
 
 ## Controls
@@ -68,7 +69,7 @@ Then open http://localhost:8000.
 | `js/life.js` | People, carriages, autos and streetcars |
 | `js/rail.js` | Steam trains |
 | `js/sound.js` | Street sounds and music |
-| `js/style.js` | Oil painting and black and white film styles |
+| `js/style.js` | Oil painting, black and white film and hologram styles |
 | `js/world.js` | Terrain, textures and the rest of the 3D scene |
 | `js/app.js` | Movement, map, labels and controls |
 | `data/` | Lidar elevation grids |

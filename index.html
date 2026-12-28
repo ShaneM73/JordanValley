@@ -54,6 +54,14 @@ button[aria-pressed=true]{background:var(--deep);color:#fff}
 @media(pointer:coarse){#pad{display:flex}#card{bottom:140px}#hint{bottom:150px}}
 @media(max-width:760px){#top{gap:6px}#right{margin-left:0;justify-content:flex-start;gap:6px}button,select{padding:0 11px;font-size:14px}#dates button{min-width:64px;font-size:18px}#key{top:236px}#map{width:46vw}.mrow{flex-direction:column}#hint{bottom:auto;top:238px}}
 </style>
+<style>
+#holo{position:absolute;inset:0;pointer-events:none;color:#a9f1ff;font-size:14px;line-height:1.45;text-shadow:0 0 8px rgba(80,210,255,.7)}
+#holo i{position:absolute;width:34px;height:34px;border:2px solid rgba(130,232,255,.75)}#holo i:nth-of-type(1){left:14px;top:74px;border-right:0;border-bottom:0}#holo i:nth-of-type(2){right:14px;top:74px;border-left:0;border-bottom:0}#holo i:nth-of-type(3){right:14px;bottom:14px;border-left:0;border-top:0}
+#holo p{position:absolute;right:26px;bottom:26px;margin:0;padding:8px 12px;text-align:right;max-width:320px;background:rgba(1,16,24,.62)}#hp,#hc{display:block}.holo #mini{filter:grayscale(1) invert(1) sepia(1) hue-rotate(155deg) saturate(3.2) brightness(.85)}.holo #map{background:#06222f}#hd{font:700 22px/1.2 Besley,Georgia,serif;display:block;color:#e2fbff}#hn{display:block;color:#ffd19a;font-weight:600}
+.holo .tag{background:rgba(3,26,38,.55);border:1px solid rgba(130,232,255,.65);color:#d4f8ff;border-radius:0}.holo .tag.big{background:rgba(74,34,4,.6);border-color:#ffb566;color:#ffe3c2}
+@media(max-width:760px),(pointer:coarse){#holo i{display:none}#holo p{bottom:auto;top:78px;right:12px;padding:4px 8px}#hd{font-size:16px}#hp,#hn,#hc{display:none}}
+</style>
+<div id="holo" hidden aria-hidden="true"><i></i><i></i><i></i><p><span id="hd"></span><span id="hp"></span><span id="hn"></span><span id="hc"></span></p></div>
 <div id="tags" aria-hidden="true"></div>
 <div id="split" role="slider" tabindex="0" aria-label="Compare 1910 and 1927" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><b>1910 | 1927</b></div>
 <div id="top" class="panel">
@@ -61,7 +69,7 @@ button[aria-pressed=true]{background:var(--deep);color:#fff}
  <div class="grp" role="group" aria-label="Movement"><button id="walk" aria-pressed="false">Walk</button><button id="fly" aria-pressed="true">Fly</button></div>
  <div class="grp"><button id="mot" aria-pressed="true">Motion</button><button id="snd" aria-pressed="false">Sound</button></div>
  <div id="right">
-  <label class="grp"><select id="look" aria-label="Appearance"><option value="nat">Realistic</option><option value="oil">Oil painting</option><option value="film">Black and white film</option><option value="chg">What changed by 1927</option><option value="conf">How certain it is</option></select></label>
+  <label class="grp"><select id="look" aria-label="Appearance"><option value="nat">Realistic</option><option value="oil">Oil painting</option><option value="film">Black and white film</option><option value="holo">Hologram</option><option value="chg">What changed by 1927</option><option value="conf">How certain it is</option></select></label>
   <div class="grp"><button id="cmp" aria-pressed="false">Compare</button><button id="lab" aria-pressed="true">Labels</button><button id="src">Research</button><button id="help" aria-label="Controls">Help</button></div>
  </div>
 </div>
@@ -97,17 +105,17 @@ table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;back
 </div></dialog>
 <dialog id="how" aria-label="Controls" style="width:min(620px,calc(100vw - 20px))"><button class="shut">Close</button><div class="in">
 <h2>Getting around</h2>
-<ul><li><b>Look:</b> drag with the mouse or a finger.</li><li><b>Move:</b> W A S D or the arrow keys. On a touch screen, use the round pad.</li><li><b>Go faster:</b> hold Shift.</li><li><b>Rise or descend in Fly:</b> E and Q, or the Up and Down buttons. The mouse wheel moves you forward and back.</li><li><b>Travel:</b> double-click a place in the landscape, click the map, or choose a place under Travel to. Show city widens the map to include both schools.</li><li><b>Identify:</b> click a building.</li><li><b>Follow a steam train:</b> under Travel to. Drag to look around, press any movement key to stop.</li><li><b>Sound:</b> street life when you are close to the ground, music of the time when you rise above the rooftops. It starts with your first click. The Sound button turns it off.</li><li><b>Motion:</b> starts or pauses the people, traffic, trains and smoke. It begins paused if your device asks for less motion.</li><li><b>Change the look:</b> the menu at the top offers Oil painting and Black and white film. Labels are hidden in these styles until you press Labels.</li><li><b>Switch years:</b> press 1 for 1910 or 2 for 1927. You stay where you are.</li></ul>
+<ul><li><b>Look:</b> drag with the mouse or a finger.</li><li><b>Move:</b> W A S D or the arrow keys. On a touch screen, use the round pad.</li><li><b>Go faster:</b> hold Shift.</li><li><b>Rise or descend in Fly:</b> E and Q, or the Up and Down buttons. The mouse wheel moves you forward and back.</li><li><b>Travel:</b> double-click a place in the landscape, click the map, or choose a place under Travel to. Show city widens the map to include both schools.</li><li><b>Identify:</b> click a building.</li><li><b>Follow a steam train:</b> under Travel to. Drag to look around, press any movement key to stop.</li><li><b>Sound:</b> street life when you are close to the ground, music of the time when you rise above the rooftops. It starts with your first click. The Sound button turns it off.</li><li><b>Motion:</b> starts or pauses the people, traffic, trains and smoke. It begins paused if your device asks for less motion.</li><li><b>Change the look:</b> the menu at the top offers Oil painting, Black and white film and Hologram. Labels are hidden in the painting and film until you press Labels. The hologram is teal in 1910 and blue in 1927.</li><li><b>Switch years:</b> press 1 for 1910 or 2 for 1927. You stay where you are.</li></ul>
 <p>In Walk you are at eye level and cannot pass through buildings. In Fly you can go anywhere.</p>
 </div></dialog>
-<script src="js/data.js?v=20261227g"></script>
-<script src="js/city.js?v=20261227g"></script>
+<script src="js/data.js?v=20261227h"></script>
+<script src="js/city.js?v=20261227h"></script>
 <script src="vendor/three.min.js"></script>
-<script src="js/brick.js?v=20261227g"></script>
-<script src="js/life.js?v=20261227g"></script>
-<script src="js/rail.js?v=20261227g"></script>
-<script src="js/style.js?v=20261227g"></script>
-<script src="js/sound.js?v=20261227g"></script>
-<script src="js/world.js?v=20261227g"></script>
-<script src="js/app.js?v=20261227g"></script>
+<script src="js/brick.js?v=20261227h"></script>
+<script src="js/life.js?v=20261227h"></script>
+<script src="js/rail.js?v=20261227h"></script>
+<script src="js/style.js?v=20261227h"></script>
+<script src="js/sound.js?v=20261227h"></script>
+<script src="js/world.js?v=20261227h"></script>
+<script src="js/app.js?v=20261227h"></script>
 </body></html>
